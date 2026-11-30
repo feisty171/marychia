@@ -9,20 +9,20 @@
   "ogImage": "/images/hero-reception.webp",
   "footerLinks": [
     {
-      "label": "Services",
+      "label": "Treatments",
       "href": "/treatments/"
     },
     {
-      "label": "About",
+      "label": "Shop",
+      "href": "/shop/"
+    },
+    {
+      "label": "Gallery / Results",
+      "href": "/gallery/"
+    },
+    {
+      "label": "About Us",
       "href": "/about/"
-    },
-    {
-      "label": "Gift Cards",
-      "href": "[[CONFIRM: gift card page or remove]]"
-    },
-    {
-      "label": "Policies",
-      "href": "[[CONFIRM: policies page or remove]]"
     },
     {
       "label": "Investor Relations",
@@ -31,20 +31,16 @@
     {
       "label": "Contact Us",
       "href": "/contact/"
+    },
+    {
+      "label": "Career",
+      "href": "/careers/"
     }
   ],
   "socials": [
     {
       "name": "Instagram",
       "url": "https://www.instagram.com/marychiasg/"
-    },
-    {
-      "name": "Facebook",
-      "url": "[[CONFIRM: Facebook link]]"
-    },
-    {
-      "name": "TikTok",
-      "url": "[[CONFIRM: TikTok link or remove]]"
     }
   ]
 }
