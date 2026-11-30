@@ -1187,7 +1187,9 @@ a.shop-item__link:focus-visible,
   display: flex;
   align-items: center;
   aspect-ratio: auto;
-  height: var(--banner-h);   /* same size as the Shop and Treatments banners (style.css) */
+  /* fills the first screen: the whole window minus the red strip and the narrow margins */
+  height: calc(100svh - var(--promo-h, 0px) - 2 * var(--hero-inset));
+  min-height: 480px;
   margin: var(--hero-inset) var(--hero-inset) 0;
   padding: calc(var(--header-h) - 16px) 0 40px;
   border-radius: 20px;
@@ -1223,7 +1225,8 @@ a.shop-item__link:focus-visible,
 }
 @media (max-width: 960px) {
   .ed-hero {
-    height: var(--banner-h-mobile);   /* as tall as the Shop banner card (style.css) */
+    /* fills the first screen under the menu */
+    height: calc(100svh - var(--promo-h, 0px) - var(--header-h) - 2 * var(--hero-inset));
     margin-top: calc(var(--header-h) + var(--hero-inset));
     padding: 24px 0;
   }
