@@ -23,7 +23,7 @@ hero:
   video: "/videos/home-hero.mp4"
   videoStart: "/images/hero-home-start.webp"
   videoEnd: "/images/hero-home-end.webp"
-  videoAlt: "The Mary Chia reception softly blurs into the words Mary Chia, spa. beauty. wellness"
+  videoAlt: "The Mary Chia reception softly blurs into the words Mary Chia, face. body. wellness"
 
 # Key figures: a band of four facts right under the hero (two by two on phones).
 # "count: true" makes that number count up when it comes into view.
