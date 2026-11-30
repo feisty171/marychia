@@ -667,7 +667,7 @@ a.shop-item__link:focus-visible,
 .h-banner { padding: 0 0 var(--home-gap); }   /* a gap before the next section, matching the gap above */
 /* the same width as the hero banner: the narrow 8–16px margin to the screen edges, no page container */
 .h-banner > .h-container { max-width: none; padding-inline: clamp(8px, 1vw, 16px); }
-#services { padding-bottom: var(--home-gap); } /* one even gap between everything under "What we offer" */
+#services { padding-top: calc(var(--home-gap) * 1.5); padding-bottom: var(--home-gap); } /* a short gap under the hero; one even gap between everything under "What we offer" */
 .h-carousel { position: relative; }
 .h-carousel__track {
   display: flex;
