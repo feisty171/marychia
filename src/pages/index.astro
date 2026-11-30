@@ -61,6 +61,7 @@ const heroWords = h.hero.headline
   title="Mary Chia | Face • Body • Wellness"
   description="Mary Chia — the beauty and slimming specialist. Four decades of facial, spa and slimming expertise, personalised for your skin, your body and your goals."
   current="home"
+  bodyClass="page-home"
   clearHeader
   styles={["home.css", "treatments.css", "gallery.css"]}
   scripts={["treatment-cards.js", "home.js"]}
@@ -69,10 +70,19 @@ const heroWords = h.hero.headline
     <!-- ============ HERO ============
          Words and photo: src/content/home.md → hero. Styles: "Hero" in public/css/home.css.
          public/js/home.js sets --hp (0 → 1) as the hero scrolls away; the photo fades and drifts. -->
-    <section class="ed-hero" id="home">
+    <section class:list={["ed-hero", { "ed-hero--video": !!h.hero.video }]} id="home">
       <!-- Framed banner like the Shop and Treatments banners: the photo fills it (cropped to fit,
            keeping its right side), one line of words on its plain left side. -->
-      <img class="ed-hero__bg" src={h.hero.image} alt={h.hero.imageAlt} width="1366" height="768" fetchpriority="high" />
+      {h.hero.video ? (
+        <>
+          <!-- Video plays once per page load, then the end picture (its last frame) takes over.
+               public/js/home.js ("Hero video"); "reduce motion" shows the end picture only. -->
+          <video class="ed-hero__bg ed-hero__video" src={h.hero.video} poster={h.hero.videoStart} muted playsinline autoplay preload="auto" aria-hidden="true"></video>
+          <img class="ed-hero__bg ed-hero__end" src={h.hero.videoEnd} alt={h.hero.videoAlt || h.hero.imageAlt} width="2400" height="1350" />
+        </>
+      ) : (
+        <img class="ed-hero__bg" src={h.hero.image} alt={h.hero.imageAlt} width="1366" height="768" fetchpriority="high" />
+      )}
       <div class="h-container ed-hero__grid">
         <h1 class:list={["ed-hero__title", { "visually-hidden": h.hero.showHeadline === false }]}>
           {heroWords.map((x, i) => (

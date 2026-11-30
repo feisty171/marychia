@@ -24,6 +24,40 @@
     reveals.forEach(function (el) { io.observe(el); });
   }
 
+  /* ---- Hero video ----
+     Plays once each time the page loads, then the end picture (the video's last frame) shows,
+     so it ends seamlessly. If the browser won't autoplay, or "reduce motion" is on, the end
+     picture shows straight away. Coming back with the browser's Back button replays it too. */
+  var heroVideo = document.querySelector(".ed-hero__video");
+  if (heroVideo) {
+    var heroBox = heroVideo.closest(".ed-hero");
+    var showEnd = function () { heroBox.classList.add("is-ended"); };
+    if (still) { showEnd(); }
+    else {
+      heroVideo.addEventListener("ended", showEnd);
+      // A page opened in a background tab can't play yet: start it when the tab is shown.
+      var startHero = function () {
+        var p = heroVideo.play();
+        if (p && p.catch) p.catch(function () {
+          if (document.hidden) {
+            document.addEventListener("visibilitychange", function once() {
+              if (document.hidden) return;
+              document.removeEventListener("visibilitychange", once);
+              startHero();
+            });
+          } else { showEnd(); }
+        });
+      };
+      startHero();
+      window.addEventListener("pageshow", function (e) {
+        if (!e.persisted) return;
+        heroBox.classList.remove("is-ended");
+        heroVideo.currentTime = 0;
+        startHero();
+      });
+    }
+  }
+
   /* ---- Scroll-linked: hero parallax + drifting photos ---- */
   var hero = document.querySelector(".ed-hero");
   var drifters = Array.prototype.slice.call(document.querySelectorAll("[data-speed]"));

@@ -15,6 +15,15 @@ hero:
   # centred on it over a soft shade. Wide, about 2400 x 1100.
   image: "/images/hero-home-reception.webp"
   imageAlt: "The Mary Chia reception, with a glowing Embracing Beauty sign, a marble counter and a curved sofa"
+  # Video: plays once each time the page loads (no sound), then stays on the end picture.
+  # Put the files in public/videos/ and public/images/. "" for video shows the photo above instead.
+  #   video      – the clip (MP4, about 2560 wide)
+  #   videoStart – its first frame (shows while the video loads)
+  #   videoEnd   – its last frame (shows once it ends, and for "reduce motion")
+  video: "/videos/home-hero.mp4"
+  videoStart: "/images/hero-home-start.webp"
+  videoEnd: "/images/hero-home-end.webp"
+  videoAlt: "The Mary Chia reception softly blurs into the words Mary Chia, spa. beauty. wellness"
 
 # Key figures: a band of four facts right under the hero (two by two on phones).
 # "count: true" makes that number count up when it comes into view.

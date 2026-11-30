@@ -1223,6 +1223,31 @@ a.shop-item__link:focus-visible,
 @media (min-width: 961px) {
   .ed-hero__title { font-size: min(var(--fs-hero), 4.2vw); white-space: nowrap; }   /* one line */
 }
+/* Hero video (hero: video in home.md): plays once per load, then the end picture (its last frame)
+   takes over; no shade, as the video carries its own words. Phones and tablets show it at its
+   own 16:9 shape so the words in it are never cropped. */
+.ed-hero--video { background: rgb(var(--shade)); }
+.ed-hero--video::after { content: none; }
+.ed-hero__end { opacity: 0; }
+.ed-hero.is-ended .ed-hero__end { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .ed-hero__video { display: none; }
+  .ed-hero__end { opacity: 1; }
+}
+@media (max-width: 960px) {
+  .ed-hero.ed-hero--video { height: calc((100vw - 2 * var(--hero-inset)) * 9 / 16); min-height: 0; aspect-ratio: auto; padding: 0; }
+}
+
+/* Home only: the menu appears 4 seconds after the page opens, while the hero video plays.
+   "Reduce motion" shows it straight away. */
+@keyframes home-nav-in {
+  from { opacity: 0; visibility: hidden; }
+  to   { opacity: 1; visibility: visible; }
+}
+.page-home .site-header { animation: home-nav-in .8s ease 4s both; }
+@media (prefers-reduced-motion: reduce) {
+  .page-home .site-header { animation: none; }
+}
 @media (max-width: 960px) {
   .ed-hero {
     /* fills the first screen under the menu */
