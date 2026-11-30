@@ -13,8 +13,8 @@ seo:
 hero:
   # The photo banner at the top (the same size and frame as the Home, Shop and Treatments banners).
   # image: a wide photo in public/images/ (landscape, about 2400 × 1100); "" shows a placeholder.
-  image: ""
-  imageAlt: ""
+  image: "/images/investors/hero.webp"
+  imageAlt: "A woman resting on a spa bed in a warm, candlelit treatment room"
   eyebrow: "Investor Relations"
   heading: "Annual & Sustainability Reports"
   lede: "Annual reports and sustainability reports from Mary Chia Holdings Limited, in one place. Choose a report to open the full PDF."
