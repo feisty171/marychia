@@ -25,37 +25,42 @@
   }
 
   /* ---- Hero video ----
-     Plays once each time the page loads, then the end picture (the video's last frame) shows,
-     so it ends seamlessly. If the browser won't autoplay, or "reduce motion" is on, the end
-     picture shows straight away. Coming back with the browser's Back button replays it too. */
+     Plays from the start every time the page loads (also with "reduce motion" on), then stays on
+     its last frame (the end picture sits under it, identical). If the browser blocks autoplay
+     (e.g. Low Power Mode), it starts on the visitor's first tap, click, scroll or key press.
+     A page opened in a background tab starts it when the tab is shown. */
   var heroVideo = document.querySelector(".ed-hero__video");
   if (heroVideo) {
     var heroBox = heroVideo.closest(".ed-hero");
-    var showEnd = function () { heroBox.classList.add("is-ended"); };
-    if (still) { showEnd(); }
-    else {
-      heroVideo.addEventListener("ended", showEnd);
-      // A page opened in a background tab can't play yet: start it when the tab is shown.
-      var startHero = function () {
-        var p = heroVideo.play();
-        if (p && p.catch) p.catch(function () {
-          if (document.hidden) {
-            document.addEventListener("visibilitychange", function once() {
-              if (document.hidden) return;
-              document.removeEventListener("visibilitychange", once);
-              startHero();
-            });
-          } else { showEnd(); }
-        });
-      };
-      startHero();
-      window.addEventListener("pageshow", function (e) {
-        if (!e.persisted) return;
-        heroBox.classList.remove("is-ended");
-        heroVideo.currentTime = 0;
-        startHero();
+    heroVideo.muted = true;
+    heroVideo.addEventListener("ended", function () { heroBox.classList.add("is-ended"); });
+    var retryEvents = ["pointerdown", "touchstart", "keydown", "wheel", "scroll"];
+    var startHero = function () {
+      var p = heroVideo.play();
+      if (!p || !p.catch) return;
+      p.catch(function () {
+        if (document.hidden) {
+          document.addEventListener("visibilitychange", function once() {
+            if (document.hidden) return;
+            document.removeEventListener("visibilitychange", once);
+            startHero();
+          });
+          return;
+        }
+        var retry = function () {
+          retryEvents.forEach(function (ev) { window.removeEventListener(ev, retry); });
+          heroVideo.play();
+        };
+        retryEvents.forEach(function (ev) { window.addEventListener(ev, retry, { passive: true, once: true }); });
       });
-    }
+    };
+    startHero();
+    window.addEventListener("pageshow", function (e) {
+      if (!e.persisted) return;
+      heroBox.classList.remove("is-ended");
+      heroVideo.currentTime = 0;
+      startHero();
+    });
   }
 
   /* ---- Scroll-linked: hero parallax + drifting photos ---- */
