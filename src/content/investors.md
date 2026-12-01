@@ -99,6 +99,7 @@ sustainabilityReports:
     file: "mary-chia-sustainability-report-fy2018.pdf"
 
 # ---------- More information ----------
+showMore: false   # the "More information" section (SGX link, investor email); true shows it again
 moreHeading: "More information"
 sgxLabel: "Company announcements on SGX"
 sgxUrl: "[[CONFIRM: SGX company announcements link]]"

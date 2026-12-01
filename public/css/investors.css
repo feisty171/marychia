@@ -23,6 +23,7 @@
 
 .ir-section { padding: 32px 0; }
 .ir-section--more { padding-bottom: 72px; }
+main > .ir-section:last-child { padding-bottom: 72px; }   /* room before the footer, whichever section ends the page */
 /* "ANNUAL REPORTS" / "SUSTAINABILITY REPORTS": the same as the Treatments page section titles
    (.tx-sec__title): bold, --text-2xl, red, capitals */
 .ir-heading {

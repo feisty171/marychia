@@ -79,6 +79,7 @@ const email = isPlaceholder(c.enquiryEmail) ? null : c.enquiryEmail;
       </section>
     ))}
 
+    {c.showMore !== false && (
     <section class="ir-section ir-section--more">
       <div class="ir-container">
         <h2 class="ir-heading">{c.moreHeading}</h2>
@@ -94,6 +95,7 @@ const email = isPlaceholder(c.enquiryEmail) ? null : c.enquiryEmail;
         </div>
       </div>
     </section>
+    )}
   </main>
 
   <Footer />
